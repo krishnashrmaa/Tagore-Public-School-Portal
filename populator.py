@@ -1,4 +1,40 @@
-# 100% CLEAN, STRICTLY ALPHABETIZED & CONSECUTIVELY SERIALIZED MATRIX
+import sqlite3
+
+DB_FILE = "tagore_final_master.db"
+connection = sqlite3.connect(DB_FILE)
+cursor = connection.cursor()
+
+cursor.execute("DROP TABLE IF EXISTS master_schedule")
+cursor.execute('''
+    CREATE TABLE master_schedule (
+        faculty_code TEXT,
+        teacher_name TEXT,
+        period_num INTEGER,
+        day_range TEXT,
+        status TEXT,
+        PRIMARY KEY (faculty_code, period_num, day_range)
+    )
+''')
+
+cursor.execute("DROP TABLE IF EXISTS class_floors")
+cursor.execute('''
+    CREATE TABLE class_floors (
+        class_section TEXT PRIMARY KEY,
+        floor_name TEXT
+    )
+''')
+
+# Floor Plan Layout Mapping Coordinates
+floors_data = [
+    ('Nursery', 'Ground Floor'),
+    ('LKG (A)', '1st Floor'), ('LKG (B)', '1st Floor'), ('UKG (A)', '1st Floor'), ('UKG (B)', '1st Floor'), ('UKG (C)', '1st Floor'), ('I–A', '1st Floor'), ('I–B', '1st Floor'), ('I–C', '1st Floor'),
+    ('II–A', '2nd Floor'), ('II–B', '2nd Floor'), ('II–C', '2nd Floor'), ('II–D', '2nd Floor'), ('III–A', '2nd Floor'), ('III–B', '2nd Floor'), ('III–C', '2nd Floor'), ('III–D', '2nd Floor'), ('IV–A', '2nd Floor'), ('IV–B', '2nd Floor'), ('IV–C', '2nd Floor'), ('V–A', '2nd Floor'),
+    ('V–B', '3rd Floor'), ('V–C', '3rd Floor'), ('V–D', '3rd Floor'), ('VI–A', '3rd Floor'), ('VI–B', '3rd Floor'), ('VI–C', '3rd Floor'), ('VI–D', '3rd Floor'), ('VII–A', '3rd Floor'), ('VII–B', '3rd Floor'), ('VII–C', '3rd Floor'),
+    ('VII–D', '4th Floor'), ('VIII–A', '4th Floor'), ('VIII–B', '4th Floor'), ('VIII–C', '4th Floor'), ('IX–A', '4th Floor'), ('IX–B', '4th Floor'), ('IX–C', '4th Floor'), ('X–A', '4th Floor'), ('X–B', '4th Floor'), ('X–C', '4th Floor'), ('XI–SCI', '4th Floor'), ('XI–ARTS', '4th Floor'), ('XII–SCI', '4th Floor'), ('XII–ARTS', '4th Floor')
+]
+cursor.executemany("INSERT OR REPLACE INTO class_floors VALUES (?,?)", floors_data)
+
+# 100% Comprehensive Alphabetical Institutional Dataset Grid
 complete_matrix = [
     ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 1, '1-6', 'FREE'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 2, '1-6', 'FREE'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 3, '1-6', 'FREE'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 4, '1-6', 'FREE'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 5, '1-6', 'XI–SCI'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 6, '1-6', 'XI–SCI'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 7, '1-6', 'XII–SCI'), ('TPS-01', 'AARTI SEXNA (CHEMISTRY)', 8, '1-6', 'XII–SCI'),
     ('TPS-02', 'AMBIKA', 1, '1-6', 'II–B'), ('TPS-02', 'AMBIKA', 2, '1-6', 'II–B'), ('TPS-02', 'AMBIKA', 3, '1-6', 'II–D'), ('TPS-02', 'AMBIKA', 4, '1-6', 'II–D'), ('TPS-02', 'AMBIKA', 5, '1-6', 'II–C'), ('TPS-02', 'AMBIKA', 6, '1-6', 'II–C'), ('TPS-02', 'AMBIKA', 7, '1-6', 'II–A'), ('TPS-02', 'AMBIKA', 8, '1-6', 'II–A'),
@@ -54,6 +90,11 @@ complete_matrix = [
     ('TPS-52', 'POOJA (NCC)', 1, '1-6', 'FREE'), ('TPS-52', 'POOJA (NCC)', 2, '1-6', 'FREE'), ('TPS-52', 'POOJA (NCC)', 3, '1-2', 'V–D'), ('TPS-52', 'POOJA (NCC)', 4, '1-6', 'FREE'), ('TPS-52', 'POOJA (NCC)', 5, '1-6', 'FREE'), ('TPS-52', 'POOJA (NCC)', 6, '1-2', 'V–B'), ('TPS-52', 'POOJA (NCC)', 7, '1-2', 'IV–B'), ('TPS-52', 'POOJA (NCC)', 8, '1-2', 'V–D'),
     ('TPS-53', 'POOJA TANWAR', 1, '1-6', 'I–A'), ('TPS-53', 'POOJA TANWAR', 2, '1-3', 'I–A'), ('TPS-53', 'POOJA TANWAR', 3, '1-2', 'V–C'), ('TPS-53', 'POOJA TANWAR', 4, '1-6', 'FREE'), ('TPS-53', 'POOJA TANWAR', 5, '1-6', 'I–C'), ('TPS-53', 'POOJA TANWAR', 6, '1-3', 'I–C'), ('TPS-53', 'POOJA TANWAR', 7, '1-6', 'I–B'), ('TPS-53', 'POOJA TANWAR', 8, '1-3', 'I–B'),
     ('TPS-54', 'SAROJ KANWAR', 1, '1-6', 'I–B'), ('TPS-54', 'SAROJ KANWAR', 2, '1-3', 'I–B'), ('TPS-54', 'SAROJ KANWAR', 3, '1-6', 'I–C'), ('TPS-54', 'SAROJ KANWAR', 4, '1-3', 'I–B'), ('TPS-54', 'SAROJ KANWAR', 5, '1-6', 'FREE'), ('TPS-54', 'SAROJ KANWAR', 6, '1-2', 'IV–C'), ('TPS-54', 'SAROJ KANWAR', 7, '1-6', 'I–A'), ('TPS-54', 'SAROJ KANWAR', 8, '1-3', 'I–A'),
-    ('TPS-55', 'SHAKUNTLA', 1, '1-6', 'I–C'), ('TPS-55', 'SHAKUNTLA', 2, '1-3', 'I–C'), ('TPS-55', 'SHAKUNTLA', 3, '1-6', 'I–B'), ('TPS-55', 'SHAKUNTLA', 4, '1-3', 'I–B'), ('TPS-55', 'SHAKUNTLA', 5, '1-6', 'I–A'), ('TPS-55', 'SHAKUNTLA', 6, '1-3', 'I–A'), ('TPS-55', 'SHAKUNTLA', 7, '1-6', 'FREE'), ('TPS-55', 'SHAKUNTLA', 8, '1-6', 'FREE'),
+    ('TPS-55', 'SHAKUNTLA', 1, '1-6', 'I–C'), ('TPS-55', 'SHAKUNTLA', 2, '1-3', 'I–C'), ('TPS-55', 'SHAKUNTLA', 3, '1-6', 'I–B'), ('TPS-54', 'SHAKUNTLA', 4, '1-3', 'I–B'), ('TPS-54', 'SHAKUNTLA', 5, '1-6', 'I–A'), ('TPS-54', 'SHAKUNTLA', 6, '1-3', 'I–A'), ('TPS-54', 'SHAKUNTLA', 7, '1-6', 'FREE'), ('TPS-54', 'SHAKUNTLA', 8, '1-6', 'FREE'),
     ('TPS-56', 'Mrs. NIRMALA CHOYAL', 1, '1-6', 'FREE'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 2, '1-6', 'VI–C'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 3, '1-3', 'VII–C'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 4, '1-6', 'VI–D'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 5, '1-3', 'IV–C'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 6, '1-3', 'VI–D'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 7, '1-6', 'FREE'), ('TPS-56', 'Mrs. NIRMALA CHOYAL', 8, '1-3', 'VI–B')
 ]
+
+cursor.executemany("INSERT OR REPLACE INTO master_schedule VALUES (?,?,?,?,?)", complete_matrix)
+connection.commit()
+print("Success! Multi-floor tracking matrix locked.")
+connection.close()
